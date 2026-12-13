@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   plan:
@@ -16,5 +17,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: projects/647925232688/locations/global/workloadIdentityPools/github/providers/okta-as-code
+          service_account: terraform-state@okta-as-code.iam.gserviceaccount.com
+
+      - name: Temp - Prove cred works
+        run: gcloud storage ls gs://okta-as-code-tf-state/okta/
+        
       - name: List Terraform files
         run: ls -la terraform/okta
