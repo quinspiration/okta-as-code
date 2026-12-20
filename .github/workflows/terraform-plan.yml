@@ -9,7 +9,13 @@ permissions:
   id-token: write
 
 jobs:
+  
   plan:
+  
+    defaults:
+      run:
+        working-directory: terraform/okta
+    
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -23,8 +29,16 @@ jobs:
           workload_identity_provider: projects/647925232688/locations/global/workloadIdentityPools/github/providers/okta-as-code
           service_account: terraform-state@okta-as-code.iam.gserviceaccount.com
 
-      - name: Temp - Prove cred works
-        run: gcloud storage ls gs://okta-as-code-tf-state/okta/
-        
-      - name: List Terraform files
-        run: ls -la terraform/okta
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.16.3
+
+      - name: Terraform fmt
+        run: terraform fmt -check -recursive
+
+      - name: Terraform init
+        run: terraform init -input=false
+
+      - name: Terraform validate
+        run: terraform validate
