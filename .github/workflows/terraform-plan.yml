@@ -17,6 +17,9 @@ jobs:
         working-directory: terraform/okta
     
     runs-on: ubuntu-latest
+
+    environment: okta-plan
+    
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,3 +45,12 @@ jobs:
 
       - name: Terraform validate
         run: terraform validate
+
+      - name: Terraform plan
+        run: terraform plan -input=false
+        env:
+          OKTA_API_CLIENT_ID: ${{ vars.OKTA_API_CLIENT_ID }}
+          OKTA_API_PRIVATE_KEY_ID: ${{ vars.OKTA_API_PRIVATE_KEY_ID }}
+          OKTA_API_SCOPES: ${{ vars.OKTA_API_SCOPES }}
+          OKTA_API_PRIVATE_KEY: ${{ secrets.OKTA_API_PRIVATE_KEY }}
+          TF_VAR_okta_org_name: ${{ vars.OKTA_ORG_NAME }}
