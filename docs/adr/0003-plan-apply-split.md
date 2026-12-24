@@ -1,6 +1,6 @@
 # 0003: Separate read-only plan and write apply identities
 
-- **Status:** Accepted (plan app not yet created)
+- **Status:** Accepted
 - **Date:** 2026-11-08
 
 ## Context
